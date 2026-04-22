@@ -1,0 +1,36 @@
+version: 2
+
+sources:
+  - name: books_toscrape
+    description: "Raw books data scraped from books.toscrape.com"
+    database: "{{ env_var('DBT_DATABASE', target.database) }}"
+    schema: raw
+    tables:
+      - name: books
+        description: "Flattened books records from the scraper"
+        columns:
+          - name: upc
+            description: "Unique Product Code"
+            tests:
+              - not_null
+              - unique
+          - name: title
+            description: "Book title"
+            tests:
+              - not_null
+          - name: price_raw
+            description: "Raw string of price (e.g. £51.77)"
+            tests:
+              - not_null
+          - name: rating_raw
+            description: "Raw string of rating (e.g. Three)"
+          - name: category
+            description: "Category of the book"
+          - name: availability_raw
+            description: "Raw string describing stock availability"
+          - name: description
+            description: "Book description"
+          - name: img_url
+            description: "URL to book image"
+          - name: source_url
+            description: "Source URL of the book page"

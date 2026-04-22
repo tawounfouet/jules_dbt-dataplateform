@@ -1,0 +1,29 @@
+version: 2
+
+sources:
+  - name: imf
+    description: "Raw macro-economic indicators from the IMF DataMapper API v1"
+    database: "{{ env_var('DBT_DATABASE', target.database) }}"
+    schema: raw
+    tables:
+      - name: indicators
+        description: "Flattened IMF indicator records by country and year"
+        columns:
+          - name: indicator
+            description: "Code of the IMF indicator (e.g., NGDP_RPCH)"
+            tests:
+              - not_null
+          - name: indicator_label
+            description: "Human-readable label of the indicator"
+          - name: country
+            description: "Country code"
+            tests:
+              - not_null
+          - name: country_label
+            description: "Country name"
+          - name: year
+            description: "Year of the observation"
+            tests:
+              - not_null
+          - name: value
+            description: "Indicator value"
